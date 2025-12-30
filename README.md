@@ -1,5 +1,6 @@
 
 instalar dependencias de pacman y del AUR
+
 sudo pacman -S - <requerimentsPACMAN.txt
 yay -S - <requerimentsAUR.txt
 
@@ -12,5 +13,6 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/too
 instalar nvchad (ir a pagina y comando git)
 git clone https://github.com/NvChad/starter ~/.config/nvim && nvimp
 
+instalar powerlevel10k de github
 cambiar ruta de hyprpaper y hyprlock 
 
