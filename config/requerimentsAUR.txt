@@ -1,0 +1,4 @@
+bibata-cursor-theme 
+neofetch 
+visual-studio-code-bin
+wlogout

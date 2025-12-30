@@ -1,0 +1,106 @@
+// -*- mode: jsonc -*-
+{
+    "layer": "top", // Waybar at top layer
+    "position": "top", // Waybar position (top|bottom|left|right)
+    "height": 36, // Waybar height (to be removed for auto height)
+    // "width": 1280, // Waybar width
+    "spacing": 4, // Gaps between modules (4px)
+    "modules-left": [
+        "custom/arch",
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "hyprland/window",
+        "group/music"
+    ],
+    "modules-right": [
+        "idle_inhibitor",
+        "pulseaudio",
+        "network",
+        "group/hardware",
+        "backlight",
+        "battery",
+        "battery#bat2",
+        "clock",
+        "custom/power"
+    ],
+    "include": [
+		"~/.config/waybar/modules.json"
+	],
+   "hyprland/workspaces": {
+     "on-scroll-right": "hyprctl dispatch workspace e+1",
+     "on-scroll-left": "hyprctl dispatch workspace e-1",
+     "smooth-scrolling-threshold":7
+},
+  "clock":{
+    "interval": 1,
+    "format": "{:%I:%M:%S %p}",
+    "tooltip-format": "<big>{:%Y %B %d}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+  },
+  "group/hardware": {
+    "orientation": "horizontal",
+    "modules": [
+        "custom/icon-chip", // 1. El icono visible siempre
+        "cpu",              // 2. Oculto
+        "memory",           // 3. Oculto
+        "temperature"       // 4. Oculto
+    ],
+    "drawer": {
+        "transition-duration": 500, // Tiempo de animación (ms)
+        "children-class": "hardware-children", // Para CSS
+        "transition-left-to-right": false // false = se abre hacia la izquierda
+    }
+},
+  "custom/icon-chip": {
+    "format": "", 
+    "tooltip": false
+},
+  "network":{
+    "format-wifi": "({signalStrength}%)  ",
+    "format-ethernet": "{ipaddr}/{cidr} ",
+    "tooltip-format": "{ipaddr} at {essid} 󱚽",
+    "format-linked": "{ifname} (No IP) ",
+    "format-disconnected": "Disconnected ⚠",
+    "on-click": "ghostty -e nmtui"
+},
+  "custom/power": {
+    "format": "⏻ ",
+    "tooltip": false,
+    "on-click": "wlogout --protocol layer-shell"
+},
+  "pulseaudio": {
+    "on-scroll-down": "wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+",
+    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+    "smooth-scrolling-threshold": 1
+},
+
+"hyprland/window": {
+    "format": "{title}",
+    "max-length": 40,      
+    "separate-outputs": true,
+},
+
+"group/music": {
+    "orientation": "horizontal",
+    "modules": [
+        "mpris" 
+    ]
+},
+
+"mpris": {
+    "format": "{player_icon} {title} - {artist}",
+    "format-paused": "{status_icon} <i>{title}</i>",
+    "player-icons": {
+        "default": "🎵",
+        "spotify": "",
+        "firefox": "",
+        "chromium": ""
+    },
+    "status-icons": {
+        "paused": "⏸"
+    },
+    "max-length": 30 
+    }
+}
+
